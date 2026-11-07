@@ -61,6 +61,9 @@ const TEXT = {
     need_export: "Export ZHA first.",
     need_disable: "Disable ZHA before migrating.",
     duplicate: "A Zigbee2MQTT entity is selected more than once.",
+    network_backup_ok: "Network backup and Zigbee2MQTT snippet saved",
+    no_network_backup: "No network backup! coordinator_backup.json could not be created, so the devices must be re-paired in Zigbee2MQTT. Make sure ZHA is running and export again.",
+    confirm_disable_no_backup: "There is NO network backup. If you disable ZHA now, all devices must be re-paired in Zigbee2MQTT. Disable anyway?",
   },
   de: {
     title: "ZHA → Zigbee2MQTT",
@@ -121,6 +124,9 @@ const TEXT = {
     need_export: "Bitte zuerst ZHA exportieren.",
     need_disable: "Bitte vor dem Migrieren ZHA deaktivieren.",
     duplicate: "Eine Zigbee2MQTT-Entität ist mehrfach ausgewählt.",
+    network_backup_ok: "Netzwerk-Backup und Zigbee2MQTT-Snippet gespeichert",
+    no_network_backup: "Kein Netzwerk-Backup! coordinator_backup.json konnte nicht erstellt werden – die Geräte müssen in Zigbee2MQTT neu angelernt werden. Stelle sicher, dass ZHA läuft, und exportiere erneut.",
+    confirm_disable_no_backup: "Es gibt KEIN Netzwerk-Backup. Wenn du ZHA jetzt deaktivierst, müssen alle Geräte in Zigbee2MQTT neu angelernt werden. Trotzdem deaktivieren?",
   },
 };
 
@@ -217,11 +223,19 @@ class Zha2Z2MPanel extends HTMLElement {
       case "export":
         this._run(async () => {
           const r = await this._ws("export");
-          this._result = { title: t.step_export, lines: [`✅ ${r.devices} / ${r.entities} ${t.entities}`, r.file] };
+          this._result = {
+            title: t.step_export,
+            lines: [
+              `✅ ${r.devices} / ${r.entities} ${t.entities}`,
+              r.network_backup ? `✅ ${t.network_backup_ok}` : `⚠️ ${t.no_network_backup}`,
+              r.file,
+            ],
+          };
         });
         break;
       case "disable":
-        if (confirm(t.confirm_disable)) this._run(() => this._ws("set_zha", { enabled: false }));
+        if (confirm(this._status?.zha?.network_backup_available === false ? t.confirm_disable_no_backup : t.confirm_disable))
+          this._run(() => this._ws("set_zha", { enabled: false }));
         break;
       case "enable":
         if (confirm(t.confirm_enable)) this._run(() => this._ws("set_zha", { enabled: true }));
@@ -363,6 +377,7 @@ class Zha2Z2MPanel extends HTMLElement {
             : s.zha_installed ? `<button data-action="enable">${t.enable_zha}</button>` : ""}
         </div>
         <p class="muted">${t.export_hint}</p>
+        ${s.exported_at && zha.network_backup_available === false ? `<div class="alert error">${t.no_network_backup}</div>` : ""}
         ${zha.port ? `<p class="muted">${t.coordinator}: <code>${esc(zha.port)}</code> (${esc(zha.radio_type)}) → ${t.z2m_setup}: <code>adapter: ${esc(zha.z2m_adapter || "?")}</code></p>` : ""}
       </div>`;
   }

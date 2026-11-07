@@ -7,7 +7,7 @@ import re
 DOMAIN = "zha2z2m"
 
 # Keep in sync with manifest.json (checked by the release workflow).
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 PANEL_URL_PATH = DOMAIN
 PANEL_STATIC_URL = f"/{DOMAIN}_static"

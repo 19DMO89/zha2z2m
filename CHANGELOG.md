@@ -6,6 +6,11 @@ Alle nennenswerten Änderungen dieses Projekts. Das Format folgt
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-07
+
+### Changed
+- Panel warnt, wenn beim Export kein Netzwerk-Backup (`coordinator_backup.json`) erstellt werden konnte: Hinweis im Export-Ergebnis, roter Hinweis in der Schritte-Karte und deutlichere Rückfrage vor „ZHA deaktivieren“
+
 ## [0.1.0] - 2026-10-28
 
 ### Added
@@ -18,5 +23,6 @@ Alle nennenswerten Änderungen dieses Projekts. Das Format folgt
 - Sensor „Ausstehende Geräte“
 - Deutsch und Englisch
 
-[Unreleased]: https://github.com/19DMO89/zha2z2m/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/19DMO89/zha2z2m/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/19DMO89/zha2z2m/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/19DMO89/zha2z2m/releases/tag/v0.1.0
